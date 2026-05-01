@@ -4,6 +4,18 @@
 # SPDX-License-Identifier: BSD-3-Clause
 #
 
+$(info ========================================)
+$(info CURRENT ARCH MAJOR: $(ARM_ARCH_MAJOR))
+$(info CURRENT ARCH MINOR: $(ARM_ARCH_MINOR))
+$(info ========================================)
+
+# configs for A76 and A55
+ARM_ARCH_MAJOR := 8
+ARM_ARCH_MINOR := 2
+HW_ASSISTED_COHERENCY := 1
+USE_COHERENT_MEM := 0
+CTX_INCLUDE_AARCH32_REGS := 0
+
 # Use the GICv2 or v3 driver
 USE_GIC_DRIVER := GICV3
 
@@ -136,9 +148,8 @@ BL1_SOURCES += drivers/io/io_semihosting.c \
 
 ifeq (${ARM_ARCH_MAJOR},8)
 BL1_SOURCES += lib/cpus/aarch64/aem_generic.S \
-                lib/cpus/aarch64/cortex_a53.S \
-                lib/cpus/aarch64/cortex_a57.S \
-                lib/cpus/aarch64/cortex_a72.S
+                lib/cpus/aarch64/cortex_a76.S \
+                lib/cpus/aarch64/cortex_a76ae.S
 else
 BL1_SOURCES += lib/cpus/${ARCH}/cortex_a15.S
 endif
@@ -188,9 +199,8 @@ endif
 
 ifeq (${ARM_ARCH_MAJOR},8)
 BL31_SOURCES += lib/cpus/aarch64/aem_generic.S \
-                lib/cpus/aarch64/cortex_a53.S \
-                lib/cpus/aarch64/cortex_a57.S \
-                lib/cpus/aarch64/cortex_a72.S \
+                lib/cpus/aarch64/cortex_a76.S \
+                lib/cpus/aarch64/cortex_a76ae.S \
                 lib/semihosting/semihosting.c \
                 lib/semihosting/${ARCH}/semihosting_call.S \
                 plat/common/plat_psci_common.c \
