@@ -94,16 +94,16 @@ ifneq (${TRUSTED_BOARD_BOOT},0)
     $(BUILD_PLAT)/bl1/fake_rotpk.o: $(ROTPK_HASH)
     $(BUILD_PLAT)/bl2/fake_rotpk.o: $(ROTPK_HASH)
 
-    certificates: $(ROT_KEY)
+	certificates: $(ROT_KEY)
 
-    $(ROT_KEY): | $(BUILD_PLAT)
-    @echo "  OPENSSL $@"
-    $(Q)${OPENSSL_BIN_PATH}/openssl genrsa 2048 > $@ 2>/dev/null
+	$(ROT_KEY): | $(BUILD_PLAT)
+	@echo "  OPENSSL $@"
+	$(Q)${OPENSSL_BIN_PATH}/openssl genrsa 2048 > $@ 2>/dev/null
 
-    $(ROTPK_HASH): $(ROT_KEY)
-    @echo "  OPENSSL $@"
-    $(Q)${OPENSSL_BIN_PATH}/openssl rsa -in $< -pubout -outform DER 2>/dev/null |\
-    ${OPENSSL_BIN_PATH}/openssl dgst -sha256 -binary > $@ 2>/dev/null
+	$(ROTPK_HASH): $(ROT_KEY)
+	@echo "  OPENSSL $@"
+	$(Q)${OPENSSL_BIN_PATH}/openssl rsa -in $< -pubout -outform DER 2>/dev/null |\
+	${OPENSSL_BIN_PATH}/openssl dgst -sha256 -binary > $@ 2>/dev/null
 endif
 
 # Include Measured Boot makefile before any Crypto library makefile.
